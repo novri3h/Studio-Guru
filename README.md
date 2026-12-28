@@ -1,5 +1,3 @@
-# Studio Guru
-
 # 🎓 Studio Guru — Studio Pembelajaran Digital untuk Guru
 
 > Aplikasi web all-in-one untuk guru: buat materi, rancang kuis, rekap nilai siswa, dan cetak dokumen — dalam satu tempat.
