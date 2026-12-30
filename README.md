@@ -2,6 +2,8 @@
 
 > Aplikasi web all-in-one untuk guru: buat materi, rancang kuis, rekap nilai siswa, dan cetak dokumen — dalam satu tempat.
 
+<img width="959" height="485" alt="Screenshot 2026-12-30 220607" src="https://github.com/user-attachments/assets/2f2ae978-143e-466b-a6de-d920ff5cc67b" />
+
 🔗 **Live Demo:** https://novri3h.github.io/Studio-Guru/
 📦 **Repo:** https://github.com/novri3h/Studio-Guru
 
