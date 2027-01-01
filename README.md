@@ -145,8 +145,8 @@ Menyatukan seluruh output dalam format siap cetak:
 6. **Kontrol Kesulitan & KKM** — Atur tingkat kesulitan dan standar ketuntasan.
 7. **Siap Cetak** — Output dokumen langsung untuk kelas.
 8. **Ramah Kurikulum Merdeka** — Alur kerja sesuai praktik guru.
-9. **Hasil nilai bisa dikirim ke WA walimurid.
-10. **Bisa langsung Print soal dan materi.
+9. **Hasil nilai** — bisa dikirim ke WA walimurid.
+10. **Bisa langsung Print soal dan materi**.
 
 ## 🎨 Desain UI/UX
 
