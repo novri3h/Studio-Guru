@@ -145,6 +145,8 @@ Menyatukan seluruh output dalam format siap cetak:
 6. **Kontrol Kesulitan & KKM** — Atur tingkat kesulitan dan standar ketuntasan.
 7. **Siap Cetak** — Output dokumen langsung untuk kelas.
 8. **Ramah Kurikulum Merdeka** — Alur kerja sesuai praktik guru.
+9. **Hasil nilai bisa dikirim ke WA walimurid.
+10. **Bisa langsung Print soal dan materi.
 
 ## 🎨 Desain UI/UX
 
@@ -165,12 +167,13 @@ Menyatukan seluruh output dalam format siap cetak:
 ## 🚀 Cara Menggunakan
 
 1. Buka https://novri3h.github.io/Studio-Guru/
-2. Masuk ke **⚙️ Identitas & Pengaturan** → isi nama & pilih jenjang/kelas/mapel.
-3. Buat materi di **📚 Editor Materi**.
-4. Rancang kuis di **📝 Pembuat Kuis**.
-5. Catat nilai siswa di **📊 Rekap Nilai**.
-6. Cetak dokumen lewat **🖨️ Cetak Dokumen**.
-7. Rutin **💾 Backup Data** agar aman.
+2. Login berdasarkan peranan dan untuk password isi dengan "password"
+3. Masuk ke **⚙️ Identitas & Pengaturan** → isi nama & pilih jenjang/kelas/mapel.
+4. Buat materi di **📚 Editor Materi**.
+5. Rancang kuis di **📝 Pembuat Kuis**.
+6. Catat nilai siswa di **📊 Rekap Nilai**.
+7. Cetak dokumen lewat **🖨️ Cetak Dokumen**.
+8. Rutin **💾 Backup Data** agar aman.
 
 ## 📄 Lisensi
 
