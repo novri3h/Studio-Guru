@@ -219,18 +219,46 @@ html, body {
   background: #fff; color: #000; font-family: 'Times New Roman', Times, serif;
   margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.18);
   padding: 16mm 18mm; line-height: 1.55; font-size: 11.5pt;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #cbd5e1; border-radius: 6px;
+  max-width: 100%; overflow-wrap: anywhere; word-break: break-word;
 }
 .paper-a4 { width: 100%; max-width: 210mm; min-height: 297mm; }
 .paper-f4 { width: 100%; max-width: 215mm; min-height: 330mm; }
+.paper-sheet.paper-actual-size.paper-a4 { width: 210mm; max-width: none; min-width: 210mm; }
+.paper-sheet.paper-actual-size.paper-f4 { width: 215mm; max-width: none; min-width: 215mm; }
 .paper-kop {
   text-align: center; border-bottom: 3px double #000; padding-bottom: 8px; margin-bottom: 14px;
 }
 .paper-kop h1 { font-size: 15pt; font-weight: bold; margin: 0; text-transform: uppercase; letter-spacing: 0.5px; }
 .paper-kop p { font-size: 10pt; margin: 2px 0 0; }
 .paper-id-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 10.5pt; }
-.paper-id-table td { border: 1px solid #000; padding: 5px 8px; }
+.paper-id-table td { border: 1px solid #000; padding: 5px 8px; vertical-align: top; }
+.paper-sheet img, .paper-sheet figure { max-width: 100%; height: auto; }
+.paper-pg-options { padding-left: 18px; margin-top: 4px; display: grid; grid-template-columns: 1fr; gap: 2px; }
+.paper-sign-row { margin-top: 28px; display: flex; justify-content: flex-end; page-break-inside: avoid; }
+.paper-sign-box { text-align: center; width: 220px; max-width: 100%; font-size: 10.5pt; }
 .essay-line { border-bottom: 1px dotted #475569; height: 22px; margin: 4px 0; }
+
+.print-preview-stage {
+  width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  padding: 6px; border-radius: 12px; background: rgba(15,23,42,0.06);
+}
+html.dark .print-preview-stage { background: rgba(2,6,23,0.45); }
+
+@media (max-width: 768px) {
+  .paper-sheet:not(.paper-actual-size) {
+    padding: 11mm 10mm; font-size: 10.5pt; line-height: 1.5; min-height: auto;
+  }
+  .paper-sheet:not(.paper-actual-size) .paper-kop h1 { font-size: 12.5pt; }
+  .paper-sheet:not(.paper-actual-size) .paper-kop p { font-size: 9pt; }
+  .paper-sheet:not(.paper-actual-size) .paper-id-table,
+  .paper-sheet:not(.paper-actual-size) .paper-id-table tbody,
+  .paper-sheet:not(.paper-actual-size) .paper-id-table tr { display: block; width: 100%; }
+  .paper-sheet:not(.paper-actual-size) .paper-id-table td { display: block; width: 100% !important; border-top: none; }
+  .paper-sheet:not(.paper-actual-size) .paper-id-table tr:first-child td:first-child { border-top: 1px solid #000; }
+  .paper-sheet:not(.paper-actual-size) .paper-pg-options { padding-left: 12px; }
+  .paper-sheet:not(.paper-actual-size) .paper-sign-row { justify-content: center; margin-top: 20px; }
+}
 
 .var-chip {
   display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 6px;
@@ -261,12 +289,13 @@ html.dark .border-slate-200, html.dark .border-slate-300 { border-color: var(--b
   .main-content { margin-left: 0 !important; width: 100% !important; background: #fff !important; }
   .page-content { padding: 0 !important; max-width: 100% !important; }
   .card { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; background: #fff !important; }
+  .print-preview-stage { background: transparent !important; padding: 0 !important; overflow: visible !important; }
   body.printing-soal #view-print-soal { display: block !important; }
   body.printing-soal .view:not(#view-print-soal) { display: none !important; }
   body.printing-soal #printSoalArea {
     display: block !important; box-shadow: none !important; border: none !important;
     padding: 8mm 10mm !important; margin: 0 !important; width: 100% !important;
-    max-width: 100% !important; min-height: auto !important;
+    max-width: 100% !important; min-width: 0 !important; min-height: auto !important;
   }
   body.printing-doc #view-cetak { display: block !important; }
   body.printing-doc .view:not(#view-cetak) { display: none !important; }
@@ -503,16 +532,16 @@ html.dark .border-slate-200, html.dark .border-slate-300 { border-color: var(--b
       </section>
 
       <!-- PRINT SOAL -->
-      <section id="view-print-soal" class="view hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-4 items-start">
-          <div class="card no-print">
+      <section id="view-print-soal" class="view hidden overflow-x-hidden">
+        <div class="grid grid-cols-1 xl:grid-cols-[340px_minmax(0,1fr)] gap-4 items-start">
+          <div class="card no-print min-w-0">
             <h2 class="text-base font-extrabold mb-3">🖨️ Form Pengaturan Print Soal</h2>
             <div class="space-y-3">
               <div>
                 <label class="form-label" for="psKuis">Pilih Kuis</label>
                 <select id="psKuis" class="form-select" onchange="renderPrintSoalPreview()"></select>
               </div>
-              <div class="grid grid-cols-2 gap-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
                   <label class="form-label" for="psPaper">Ukuran Kertas</label>
                   <select id="psPaper" class="form-select" onchange="renderPrintSoalPreview()">
@@ -527,6 +556,13 @@ html.dark .border-slate-200, html.dark .border-slate-300 { border-color: var(--b
                     <option value="kunci">Kunci &amp; Pedoman</option>
                     <option value="lengkap">Soal + Kunci</option>
                   </select>
+                </div>
+              </div>
+              <div>
+                <label class="form-label" for="psScaleMode">Mode Pratinjau Layar</label>
+                <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="Mode Pratinjau Layar">
+                  <button type="button" id="psFitBtn" class="btn btn-primary btn-sm" onclick="setPrintScaleMode('fit')">📱 Fit Layar</button>
+                  <button type="button" id="psActualBtn" class="btn btn-secondary btn-sm" onclick="setPrintScaleMode('actual')">📄 Ukuran Asli</button>
                 </div>
               </div>
               <div>
@@ -577,8 +613,14 @@ html.dark .border-slate-200, html.dark .border-slate-300 { border-color: var(--b
             </div>
           </div>
 
-          <div class="card overflow-x-auto">
-            <div id="printSoalArea" class="paper-sheet paper-a4"></div>
+          <div class="card min-w-0 max-w-full overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 no-print">
+              <span class="text-xs font-bold text-slate-500">Pratinjau Naskah Soal</span>
+              <span id="psScaleBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700">Fit Layar • A4</span>
+            </div>
+            <div class="print-preview-stage">
+              <div id="printSoalArea" class="paper-sheet paper-a4"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -839,6 +881,7 @@ const WA_VARIABLES = [
 ];
 
 let printTab = 'materi';
+let printScaleMode = 'fit';
 let currentCaptcha = '';
 let captchaSeconds = 15;
 let captchaTimer = null;
@@ -1748,6 +1791,15 @@ function populatePrintSoalSelect() {
   }
 }
 
+function setPrintScaleMode(mode) {
+  printScaleMode = mode === 'actual' ? 'actual' : 'fit';
+  const fitBtn = document.getElementById('psFitBtn');
+  const actualBtn = document.getElementById('psActualBtn');
+  if (fitBtn) fitBtn.className = 'btn btn-sm ' + (printScaleMode === 'fit' ? 'btn-primary' : 'btn-secondary');
+  if (actualBtn) actualBtn.className = 'btn btn-sm ' + (printScaleMode === 'actual' ? 'btn-primary' : 'btn-secondary');
+  renderPrintSoalPreview();
+}
+
 function renderPrintSoalPreview() {
   const area = document.getElementById('printSoalArea');
   if (!area) return;
@@ -1765,7 +1817,9 @@ function renderPrintSoalPreview() {
   const showLines = document.getElementById('psShowLines')?.checked;
   const showSign = document.getElementById('psShowSign')?.checked;
 
-  area.className = 'paper-sheet ' + (paper === 'f4' ? 'paper-f4' : 'paper-a4');
+  area.className = 'paper-sheet ' + (paper === 'f4' ? 'paper-f4' : 'paper-a4') + (printScaleMode === 'actual' ? ' paper-actual-size' : '');
+  const badge = document.getElementById('psScaleBadge');
+  if (badge) badge.textContent = `${printScaleMode === 'actual' ? 'Ukuran Asli' : 'Fit Layar'} • ${paper.toUpperCase()}`;
   const kuis = state.kuis.find(k => k.id === kId);
   if (!kuis) { area.innerHTML = '<p style="text-align:center;padding:40px 0;">Belum ada kuis yang dipilih.</p>'; return; }
 
@@ -1832,7 +1886,7 @@ function renderPrintSoalPreview() {
       html += soalPg.map((q, i) => `
         <div style="margin-bottom:10px;page-break-inside:avoid;">
           <div><b>${i + 1}.</b> ${escapeHtml(q.question)}</div>
-          <div style="padding-left:18px;margin-top:2px;">
+          <div class="paper-pg-options">
             ${(q.options || []).map((o, oi) => {
               const isKey = mode === 'lengkap' && oi === q.answer;
               return `<div style="${isKey ? 'font-weight:bold;text-decoration:underline;' : ''}">${letters[oi]}. ${escapeHtml(o)} ${isKey ? '✓' : ''}</div>`;
@@ -1856,8 +1910,8 @@ function renderPrintSoalPreview() {
   }
 
   if (showSign) {
-    html += `<div style="margin-top:28px;display:flex;justify-content:flex-end;page-break-inside:avoid;">
-      <div style="text-align:center;width:220px;font-size:10.5pt;">
+    html += `<div class="paper-sign-row">
+      <div class="paper-sign-box">
         <div>${escapeHtml(tanggal)}</div>
         <div>Guru Mata Pelajaran,</div>
         <div style="height:54px;"></div>
