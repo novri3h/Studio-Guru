@@ -167,7 +167,7 @@ Menyatukan seluruh output dalam format siap cetak:
 ## 🚀 Cara Menggunakan
 
 1. Buka https://novri3h.github.io/Studio-Guru/
-2. Login berdasarkan peranan dan untuk password isi dengan "password"
+2. Login berdasarkan peranan dan untuk password isi dengan **"password"**.
 3. Masuk ke **⚙️ Identitas & Pengaturan** → isi nama & pilih jenjang/kelas/mapel.
 4. Buat materi di **📚 Editor Materi**.
 5. Rancang kuis di **📝 Pembuat Kuis**.
