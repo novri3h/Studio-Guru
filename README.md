@@ -15,6 +15,9 @@
 - **Target:** Guru PAUD–SMA
 - **Prinsip:** Kurikulum Merdeka, sederhana, tanpa perlu server
 
+## 👥 Usser Pengguna
+Terdapat 3 User: Admin, Guru, Kepala sekolah  --> Untuk password Login - "password"
+
 ## 🧭 Navigasi Aplikasi (Sidebar)
 
 ### Menu Utama
